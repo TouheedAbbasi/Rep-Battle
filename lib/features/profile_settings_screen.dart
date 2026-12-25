@@ -165,7 +165,7 @@ class _ProfileSettingsScreenState extends ConsumerState<ProfileSettingsScreen> {
                           ),
                           title: const Text('Arena Sound Effects'),
                           subtitle: const Text('Rep tones, countdowns, and claim audio'),
-                          activeThumbColor: AppColors.lime,
+                          activeColor: AppColors.lime,
                           value: audio.soundEnabled,
                           onChanged: (bool val) {
                             setState(() => audio.setSoundEnabled(val));
@@ -180,7 +180,7 @@ class _ProfileSettingsScreenState extends ConsumerState<ProfileSettingsScreen> {
                           ),
                           title: const Text('Haptic Feedback'),
                           subtitle: const Text('Tactile pulses on reps, milestones, and claims'),
-                          activeThumbColor: AppColors.gold,
+                          activeColor: AppColors.gold,
                           value: audio.hapticsEnabled,
                           onChanged: (bool val) {
                             setState(() => audio.setHapticsEnabled(val));
