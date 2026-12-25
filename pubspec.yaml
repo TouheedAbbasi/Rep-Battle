@@ -1,0 +1,44 @@
+name: repclub
+description: "RepClub — 1v1 Push-Up Arena with on-device pose detection and Firebase real-time matchmaking."
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.7.0 <4.0.0"
+  flutter: ">=3.29.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: 2.6.1
+  firebase_core: 3.10.0
+  firebase_auth: 5.4.1
+  google_sign_in: 6.2.2
+  cloud_firestore: 5.6.2
+  camera: 0.11.1
+  google_mlkit_pose_detection: 0.14.0
+  audioplayers: 6.1.0
+  vibration: 2.0.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: 5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+
+  fonts:
+    - family: Barlow
+      fonts:
+        - asset: assets/fonts/Barlow-Regular.ttf
+        - asset: assets/fonts/Barlow-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Barlow-Bold.ttf
+          weight: 700
+    - family: BarlowCondensed
+      fonts:
+        - asset: assets/fonts/BarlowCondensed-ExtraBold.ttf
+          weight: 800
