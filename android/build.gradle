@@ -9,6 +9,13 @@ rootProject.buildDir = "../build"
 subprojects {
     project.buildDir = "${rootProject.buildDir}/${project.name}"
 }
+// Start.io needs SDK 36, so every Android module compiles against it.
+// Must stay above evaluationDependsOn.
+subprojects {
+    afterEvaluate { module ->
+        module.extensions.findByName("android")?.compileSdkVersion(36)
+    }
+}
 subprojects {
     project.evaluationDependsOn(":app")
 }
