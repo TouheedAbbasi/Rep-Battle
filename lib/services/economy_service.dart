@@ -510,6 +510,48 @@ class EconomyService {
     });
   }
 
+  static const int adRewardCoins = 200;
+  static const Duration adCooldown = Duration(minutes: 10);
+
+  /// Pays coins after a fully watched rewarded ad, at most once per cooldown.
+  Future<int> claimAdReward(String uid) async {
+    return _runWithPlayerRecovery<int>(uid, () async {
+      final DocumentReference<Map<String, dynamic>> playerRef = _db.collection('players').doc(uid);
+      final DocumentReference<Map<String, dynamic>> ledgerRef =
+          playerRef.collection('coinLedger').doc('ad_${DateTime.now().millisecondsSinceEpoch}');
+
+      return _db.runTransaction<int>((Transaction tx) async {
+        final DocumentSnapshot<Map<String, dynamic>> snap = await tx.get(playerRef);
+        if (!snap.exists) throw StateError('Player profile not found.');
+        final Map<String, dynamic> d = snap.data()!;
+
+        final Object? last = d['lastAdRewardAt'];
+        if (last is Timestamp && DateTime.now().difference(last.toDate()) < adCooldown) {
+          throw StateError('Next ad reward unlocks in a few minutes.');
+        }
+
+        final int nextCoins = ((d['coins'] as num?)?.toInt() ?? 0) + adRewardCoins;
+        final int claimed = (d['adRewardsClaimed'] as num?)?.toInt() ?? 0;
+
+        tx.update(playerRef, <String, dynamic>{
+          'coins': nextCoins,
+          'lastAdRewardAt': FieldValue.serverTimestamp(),
+          'adRewardsClaimed': claimed + 1,
+          'updatedAt': FieldValue.serverTimestamp(),
+        });
+        tx.set(ledgerRef, <String, dynamic>{
+          'delta': adRewardCoins,
+          'balanceAfter': nextCoins,
+          'reason': 'rewarded_ad',
+          'refId': 'startio',
+          'createdAt': FieldValue.serverTimestamp(),
+        });
+
+        return adRewardCoins;
+      });
+    });
+  }
+
   static const List<int> luckySpinWedges = <int>[
     500,
     1000,

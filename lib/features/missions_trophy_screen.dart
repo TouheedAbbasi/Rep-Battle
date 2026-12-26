@@ -11,6 +11,7 @@ import '../services/economy_service.dart';
 import '../services/sound_haptic_service.dart';
 import '../widgets/tactile_button.dart';
 import '../widgets/skeleton_list.dart';
+import '../widgets/rewarded_ad_button.dart';
 
 class MissionsTrophyScreen extends ConsumerStatefulWidget {
   const MissionsTrophyScreen({
@@ -115,6 +116,10 @@ class _MissionsTrophyScreenState extends ConsumerState<MissionsTrophyScreen> {
           : SafeArea(
               child: Column(
                 children: <Widget>[
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+                    child: RewardedAdButton(uid: profile.uid),
+                  ),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
                     child: Container(
